@@ -1,16 +1,58 @@
 <template>
   <main 
-    class="w-full h-[100dvh] overflow-hidden flex flex-col pt-2 md:pt-4 pb-2 md:pb-6 px-2 md:px-4 touch-none select-none bg-gradient-to-br from-pink-200 via-purple-100 to-cyan-100"
+    class="w-full h-[100dvh] overflow-hidden flex flex-col pt-2 md:pt-4 pb-2 md:pb-6 px-2 md:px-4 touch-none select-none bg-gradient-to-br from-pink-200 via-purple-100 to-cyan-100 relative"
   >
+    <!-- Decoraciones de fondo ricas -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      <!-- Corazón 1 -->
+      <svg class="absolute top-[10%] left-[5%] w-16 h-16 md:w-32 md:h-32 text-pink-300 opacity-60 -rotate-12 animate-pulse" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M16,28.261c0,0-14-7.926-14-17.046c0-9.356,13.159-10.399,14-0.454c0.84-9.945,14-8.902,14,0.454 C30,20.335,16,28.261,16,28.261z"/>
+      </svg>
+      <!-- Corazón 2 -->
+      <svg class="absolute top-[50%] right-[8%] w-12 h-12 md:w-24 md:h-24 text-red-300 opacity-50 rotate-45" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M16,28.261c0,0-14-7.926-14-17.046c0-9.356,13.159-10.399,14-0.454c0.84-9.945,14-8.902,14,0.454 C30,20.335,16,28.261,16,28.261z"/>
+      </svg>
+      <!-- Capibara 1 (Grande, esquina inferior izquierda) -->
+      <div class="absolute -bottom-10 -left-10 w-40 h-40 md:w-64 md:h-64 text-[#d7ccc8] opacity-70 rotate-12 drop-shadow-lg">
+        <svg viewBox="0 0 100 100" fill="currentColor">
+          <circle cx="20" cy="35" r="12" fill="#8d6e63"/>
+          <circle cx="80" cy="35" r="12" fill="#8d6e63"/>
+          <path d="M 10 50 Q 50 10 90 50 L 95 80 Q 50 110 5 80 Z" fill="currentColor" />
+          <path d="M 35 60 Q 40 55 45 60" stroke="#3e2723" stroke-width="4" stroke-linecap="round" fill="none" />
+          <path d="M 55 60 Q 60 55 65 60" stroke="#3e2723" stroke-width="4" stroke-linecap="round" fill="none" />
+          <path d="M 45 75 Q 50 80 55 75" stroke="#3e2723" stroke-width="3" stroke-linecap="round" fill="none" />
+          <ellipse cx="25" cy="70" rx="8" ry="5" fill="#ff8a80" opacity="0.8"/>
+          <ellipse cx="75" cy="70" rx="8" ry="5" fill="#ff8a80" opacity="0.8"/>
+        </svg>
+      </div>
+      <!-- Capibara 2 (Asomándose desde arriba derecho) -->
+      <div class="absolute -top-16 right-[20%] w-32 h-32 md:w-48 md:h-48 text-[#efebe9] opacity-80 rotate-180 drop-shadow-lg">
+        <svg viewBox="0 0 100 100" fill="currentColor">
+          <circle cx="20" cy="35" r="10" fill="#a1887f"/>
+          <circle cx="80" cy="35" r="10" fill="#a1887f"/>
+          <path d="M 15 45 Q 50 15 85 45 L 90 70 Q 50 100 10 70 Z" fill="currentColor"/>
+          <circle cx="35" cy="55" r="4" fill="#3e2723" />
+          <circle cx="65" cy="55" r="4" fill="#3e2723" />
+          <path d="M 45 70 Q 50 75 55 70" stroke="#3e2723" stroke-width="3" stroke-linecap="round" fill="none" />
+          <ellipse cx="25" cy="65" rx="6" ry="4" fill="#ff8a80" opacity="0.9"/>
+          <ellipse cx="75" cy="65" rx="6" ry="4" fill="#ff8a80" opacity="0.9"/>
+        </svg>
+      </div>
+      <!-- Corazón 3 -->
+      <svg class="absolute bottom-[20%] right-[25%] w-10 h-10 md:w-16 md:h-16 text-purple-300 opacity-60 -rotate-45" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M16,28.261c0,0-14-7.926-14-17.046c0-9.356,13.159-10.399,14-0.454c0.84-9.945,14-8.902,14,0.454 C30,20.335,16,28.261,16,28.261z"/>
+      </svg>
+    </div>
+
     <!-- Título principal -->
-    <header class="w-full flex justify-center mb-2 md:mb-5 pointer-events-none">
+    <header class="w-full flex justify-center mb-2 md:mb-5 pointer-events-none relative z-10">
       <h1 class="text-2xl md:text-5xl font-kids font-black text-white px-6 md:px-10 py-1 md:py-2 rounded-full bg-pink-400 shadow-[0_4px_0_#d81b60] border-4 border-white tracking-widest text-center mt-1">
-        Ainara, es para vos
+        Ainhara, es para vos
       </h1>
     </header>
 
     <!-- Controles del piano -->
-    <div class="flex-1 w-full max-w-[1200px] mx-auto flex gap-1 sm:gap-2 bg-white/40 p-2 md:p-3 rounded-2xl md:rounded-3xl shadow-xl backdrop-blur-sm border-2 border-white/50">
+    <div class="flex-1 w-full max-w-[1200px] mx-auto flex gap-1 sm:gap-2 bg-white/40 p-2 md:p-3 rounded-2xl md:rounded-3xl shadow-xl backdrop-blur-sm border-2 border-white/50 relative z-10">
       <PianoKey 
         v-for="key in keys" 
         :key="key.note"
