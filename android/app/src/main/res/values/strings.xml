@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Piano Capibaras</string>
+    <string name="title_activity_main">Piano Capibaras</string>
+    <string name="package_name">com.gerez.pianocapibaras</string>
+    <string name="custom_url_scheme">com.gerez.pianocapibaras</string>
+</resources>
