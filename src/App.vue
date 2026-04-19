@@ -44,9 +44,12 @@
       </svg>
     </div>
 
-    <!-- Título principal -->
-    <header class="w-full flex justify-center mb-2 md:mb-5 pointer-events-none relative z-10">
-      <h1 class="text-2xl md:text-5xl font-kids font-black text-white px-6 md:px-10 py-1 md:py-2 rounded-full bg-pink-400 shadow-[0_4px_0_#d81b60] border-4 border-white tracking-widest text-center mt-1">
+    <!-- Título principal interactivo -->
+    <header class="w-full flex justify-center mb-2 md:mb-5 relative z-20">
+      <h1 
+        @pointerdown.stop="handleTitleClick"
+        class="text-2xl md:text-5xl font-kids font-black text-white px-6 md:px-10 py-1 md:py-2 rounded-full bg-pink-400 shadow-[0_4px_0_#d81b60] active:translate-y-1 active:shadow-[0_0px_0_#d81b60] border-4 border-white tracking-widest text-center mt-1 cursor-pointer transition-all touch-none select-none"
+      >
         Ainhara, es para vos
       </h1>
     </header>
@@ -76,14 +79,52 @@
         <p class="text-3xl font-kids font-bold text-gray-800 tracking-wide">¡Toca para empezar!</p>
       </div>
     </div>
+
+    <!-- Mensaje Sorpresa TE AMO HIJA -->
+    <Transition 
+      enter-active-class="transition duration-300 ease-out"
+      enter-from-class="transform scale-75 opacity-0"
+      enter-to-class="transform scale-100 opacity-100"
+      leave-active-class="transition duration-200 ease-in"
+      leave-from-class="transform scale-100 opacity-100"
+      leave-to-class="transform scale-75 opacity-0"
+    >
+      <div 
+        v-if="showLoveMessage" 
+        class="absolute inset-0 z-[100] flex items-center justify-center p-4 pointer-events-none"
+      >
+        <div class="bg-white/95 backdrop-blur-sm px-10 py-12 rounded-[3.5rem] shadow-2xl border-8 border-pink-400 flex flex-col items-center justify-center animate-bounce">
+          <svg class="w-24 h-24 md:w-32 md:h-32 text-red-500 mb-4 animate-pulse" fill="currentColor" viewBox="0 0 32 32">
+            <path d="M16,28.261c0,0-14-7.926-14-17.046c0-9.356,13.159-10.399,14-0.454c0.84-9.945,14-8.902,14,0.454 C30,20.335,16,28.261,16,28.261z"/>
+          </svg>
+          <p class="text-4xl md:text-6xl font-kids font-black text-pink-500 text-center tracking-wider leading-tight">
+            TE AMO<br>HIJA
+          </p>
+        </div>
+      </div>
+    </Transition>
   </main>
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import { useSynth } from './composables/useSynth';
 import PianoKey from './components/PianoKey.vue';
 
 const synth = useSynth();
+const showLoveMessage = ref(false);
+
+const handleTitleClick = () => {
+  if (!showLoveMessage.value) {
+    showLoveMessage.value = true;
+    if (navigator.vibrate) {
+      navigator.vibrate([100, 100, 100]); // Latido triple
+    }
+    setTimeout(() => {
+      showLoveMessage.value = false;
+    }, 3500);
+  }
+};
 
 const keys = [
   { note: 'C4', frequency: 261.63, colorClass: 'bg-red-400' },
